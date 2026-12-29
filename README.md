@@ -38,7 +38,7 @@ updates within a minute or two. Do not touch anything below `END OF CONFIGURATIO
 - `tiktok` → add `"videoId": "1234567890"` (the number at the end of the TikTok URL)
 
 ### Common changes
-- Contact forms → change `site.hirePaolaFormUrl` or `site.recruitmentFormUrl` independently. Both currently use the same Google Form.
+- Contact forms → two SEPARATE Google Forms. `site.hirePaolaFormUrl` is for professional bookings. `site.recruitmentFormUrl` is for cruise-job referrals, and every submission is automatically emailed to JuaniCruceros. Do NOT change or replace either form URL without the site owner's explicit approval: pointing `recruitmentFormUrl` at a different form silently stops referrals from reaching JuaniCruceros.
 - Follower count grew → update `stats.tiktokFollowers` (e.g. `"75K+"`).
 - New ship contract → add an object to `assignments`; old ones hide on their own via `endDate`.
 - New event or brand deal → append an object to `events` or `collaborations` with the right `type`.
@@ -55,6 +55,11 @@ New images go in `images/` and are referenced as `"images/filename.jpg"`. If the
 photo ever changes, also update the preload `<link>` and the `og:image` / `twitter:image`
 meta tags that point at `images/MainPic.jpg`.
 
+### After every edit
+- Commit to `main`, wait a minute or two, then open https://holapao.com.mx and confirm the change is actually live before reporting it done.
+- Tell Paola in plain language what changed.
+
 ### Do not touch
 - `CNAME` (custom domain configuration)
+- `site.recruitmentFormUrl` and `site.hirePaolaFormUrl` (see Contact forms above)
 - Anything below `END OF CONFIGURATION` in `index.html` unless a layout or behavior change is explicitly requested
