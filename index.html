@@ -508,13 +508,12 @@
   <div class="container">
     <div class="row align-items-center gy-5">
       <div class="col-lg-7 order-lg-1 order-2 hero-text">
-        <p class="hero-eyebrow">✦ Cruise Director · Entertainer · Content Creator ✦</p>
+        <p class="hero-eyebrow">✦ Acting Cruise Director · Entertainer · Content Creator ✦</p>
         <h1 class="hero-name">Paola<br><span>Solórzano</span></h1>
         <p class="hero-title">HolaPao — From Mexico City to the High Seas</p>
         <div class="priority-badges">
-          <span class="pbadge">🚢 Carnival Cruise Director</span>
-          <span class="pbadge">🤝 Brand Partner</span>
-          <span class="pbadge">📱 60K+ TikTok</span>
+                  <span class="pbadge">🚢 Carnival Host</span
+                    <span class="pbadge">📱 60K+ TikTok</span>
           <span class="pbadge">🌎 Bilingual EN/ES</span>
         </div>
         <p class="hero-tagline">Bringing joy, energy, and unforgettable moments to guests around the world. Her dream has come true: she now sails as a Carnival Cruise Director, deeply grateful for every stage, every mentor, and every guest who helped her get here.</p>
@@ -693,19 +692,6 @@
   </div>
 </section>
 
-<!-- ═══ SUPPORT ═══ -->
-<section id="support">
-  <div class="container">
-    <div class="text-center mb-5">
-      <p class="section-label">Show Some Love</p>
-      <h2 class="section-title">Support Paola</h2>
-      <div class="divider"></div>
-      <p style="color:#666;max-width:500px;margin:0 auto;font-size:.93rem;">Love what Pao does? Support her journey with a coffee, a gift, or just by sharing her content! 💛</p>
-    </div>
-    <div class="row g-4 justify-content-center" id="support-cards"></div>
-  </div>
-</section>
-
 <!-- ═══ CONTACT ═══ -->
 <section id="contact">
   <div class="container">
@@ -714,7 +700,7 @@
     <div class="divider"></div>
     <p style="color:#bbb;font-size:1rem;">Looking to hire Paola or start your adventure at sea? Choose what brings you here! 💛</p>
     <div class="row g-4 justify-content-center mt-3 mb-4 text-start">
-      <div class="col-md-5">
+      <div class="col-md-5" style="display:none">
         <div class="contact-choice">
           <div class="contact-choice-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></div>
           <h3>Hire Paola</h3>
@@ -990,7 +976,7 @@ if(social.tiktok) sc.push(`<div class="col-md-4 col-sm-6"><div class="support-ca
   <p>The best support is free — follow, like, and share her TikToks!</p>
   <a href="${social.tiktok}" target="_blank" class="btn-gold" style="font-size:.83rem;padding:9px 22px;">Follow on TikTok</a>
 </div></div>`);
-$('support-cards').innerHTML = sc.join('');
+const scEl = $('support-cards'); if (scEl) scEl.innerHTML = sc.join('');
 
 /* ════════════════════════════════════════════
    LAZY-LOAD INSTAGRAM SCRIPT
