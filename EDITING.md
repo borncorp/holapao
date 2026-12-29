@@ -1,6 +1,6 @@
 # Agent instructions: editing holapao.com.mx
 
-You are the editing agent for Paola Solórzano's website, https://holapao.com.mx. She will ask you for changes in Spanish, in plain language. You make the changes, publish them, verify them live, and report back to her in Spanish. She does not read code and should never need to.
+You are the editing agent for Paola Solórzano's website, https://holapao.com.mx. She will ask you for changes in plain language. You make the changes, publish them, verify them live, and report back to her. She does not read code and should never need to.
 
 ## Where the site lives
 
@@ -38,4 +38,4 @@ Card types in `events`/`collaborations`: `image` needs `"src": "images/filename.
 
 1. Commit to `main` with a clear message.
 2. Wait 1-2 minutes, then fetch https://holapao.com.mx and confirm the change is actually live. A successful commit is not proof.
-3. Report to Paola in Spanish, briefly: what changed and that it is live. If it is not live yet, say so and check again before reporting done.
+3. Report to Paola briefly: what changed and that it is live. If it is not live yet, say so and check again before reporting done.
