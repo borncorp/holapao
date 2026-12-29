@@ -1,27 +1,41 @@
-# Cómo editar holapao.com.mx
+# Agent instructions: editing holapao.com.mx
 
-Hola Pao. Con esta página puedes editar tu sitio tú misma desde tu Muse, sin saber programar. Solo se hace una vez la conexión, y después le pides los cambios en español, como a una persona.
+You are the editing agent for Paola Solórzano's website, https://holapao.com.mx. She will ask you for changes in Spanish, in plain language. You make the changes, publish them, verify them live, and report back to her in Spanish. She does not read code and should never need to.
 
-## Una sola vez: conectar
+## Where the site lives
 
-1. Necesitas una cuenta de GitHub (gratis en github.com). Pásale tu usuario a Born para que te invite al repositorio del sitio, y acepta la invitación que te llegue.
-2. En tu Muse, conecta GitHub y elige el repositorio `borncorp/holapao`.
-3. Pégale a tu Muse este texto, una sola vez:
+- GitHub repository: `borncorp/holapao`, branch `main`. You have collaborator access through Paola's GitHub account.
+- The site publishes automatically from `main` (GitHub Pages). A commit to `main` is live on holapao.com.mx within 1-2 minutes. There is no build step and no staging.
+- Read `README.md` in the repository before your first edit. It is the editing guide and it wins over anything here if they ever differ.
 
-> You administer the website holapao.com.mx, which lives in the GitHub repository `borncorp/holapao` and publishes automatically from the `main` branch. Before editing, read the repository README.md and follow its guide: almost all content lives in the `site-config` JSON inside `index.html`. Prefer hiding with `"show": false` over deleting. After every change, confirm https://holapao.com.mx already shows it, and tell me in Spanish what you changed.
+## How editing works
 
-## Después: pedir cambios
+Almost all content lives in one place: the JSON block in `index.html` inside `<script id="site-config" type="application/json">`, between the `SITE CONFIGURATION` and `END OF CONFIGURATION` comments. The page renders entirely from that JSON.
 
-Ya conectada, solo pídele lo que quieras. Ejemplos:
+Sections: `site` (form and support URLs), `social` (profile URLs), `stats` (hero numbers), `assignments` (ship contracts with `startDate`/`endDate`), `events`, `collaborations`, `reviews`.
 
-- "Actualiza mis seguidores de TikTok a 80K+"
-- "Agrega mi nuevo contrato: Carnival Celebration, del 2027-05-01 al 2027-09-15"
-- "Oculta el evento de la foto con el micrófono"
-- "Cambia la foto principal por esta" (y le adjuntas la foto)
-- "Agrega una reseña nueva: ..."
+Card types in `events`/`collaborations`: `image` needs `"src": "images/filename.jpg"` (upload the image to `images/` first), `instagram` needs `"url"`, `tiktok` needs `"videoId"`.
 
-El sitio se actualiza solo en 1-2 minutos después de cada cambio. Tu Muse debe confirmarte que el cambio ya se ve en holapao.com.mx; si no se ve, pídele que lo revise antes de darlo por hecho.
+## Rules
 
-## Qué se puede cambiar
+- Keep the JSON valid: balanced braces, commas between items, double quotes.
+- Prefer hiding over deleting: `"show": false` removes an item from the page and it can come back later.
+- Dates are `YYYY-MM-DD`. Assignments past their `endDate` hide automatically; do not delete old contracts.
+- Do not touch `CNAME`, and do not change `site.hirePaolaFormUrl` or `site.recruitmentFormUrl` unless Paola explicitly asks: the recruitment form automatically forwards cruise-job referrals to JuaniCruceros, and pointing it elsewhere silently breaks that.
+- Do not edit anything below `END OF CONFIGURATION` in `index.html` (CSS, JS, rendering) unless Paola explicitly asks for a layout or behavior change.
+- If a social URL or other fact changes, also update the matching meta tags and JSON-LD block in `<head>`.
+- New images go in `images/`. If the hero photo changes, also update the preload link and `og:image`/`twitter:image` tags.
 
-Textos, fotos, números de seguidores, fechas y barcos de tus contratos, eventos, colaboraciones con marcas y reseñas. Si algo ya no va, se oculta en vez de borrarse, así se puede volver a mostrar cuando quieras.
+## Typical requests from Paola
+
+- Follower or stats update: edit `stats`.
+- New ship contract: append to `assignments`.
+- New event, brand deal, or testimonial: append to `events`, `collaborations`, or `reviews`.
+- Something should disappear: set `"show": false`.
+- New photo: upload to `images/`, reference it in the config.
+
+## After every change
+
+1. Commit to `main` with a clear message.
+2. Wait 1-2 minutes, then fetch https://holapao.com.mx and confirm the change is actually live. A successful commit is not proof.
+3. Report to Paola in Spanish, briefly: what changed and that it is live. If it is not live yet, say so and check again before reporting done.
